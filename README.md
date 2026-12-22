@@ -1,8 +1,17 @@
 # IssueRadar v1
 
-**IssueRadar v1** — Open-source GitHub issue discovery and contributor triage service built with FastAPI, PostgreSQL (Neon), SQLAlchemy 2.0, `httpx`, and Docker.
+**Live deployment:** https://issueradar.fastapicloud.dev  
+**API docs (Swagger):** https://issueradar.fastapicloud.dev/docs
 
-Raw GitHub issue searches can mix in pull requests, bot-maintained issues, and other automation noise. API searches are also subject to GitHub rate limits and repeated identical queries. IssueRadar applies focused search filters, removes bot and PR results, caches responses in PostgreSQL, and provides a lightweight workspace for tracking contributor work.
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-4169E1?logo=postgresql&logoColor=white)
+![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.x-D71F00)
+![httpx](https://img.shields.io/badge/httpx-Async-0A66C2)
+![pytest](https://img.shields.io/badge/Tests-pytest-0A9EDC?logo=pytest&logoColor=white)
+![Docker](https://img.shields.io/badge/Containers-Docker-2496ED?logo=docker&logoColor=white)
+
+IssueRadar is an open-source GitHub issue discovery and contributor triage service built with FastAPI, PostgreSQL (Neon), SQLAlchemy 2.0, `httpx`, and Docker. It reduces noisy GitHub issue searches by filtering PRs and bot-maintained issues, caches normalized searches in PostgreSQL, handles GitHub rate limits, and provides a two-tab workspace for tracking contribution work.
 
 ## Core Features
 
