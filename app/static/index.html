@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IssueRadar v1</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">◎</span>
+          <div>
+            <h1>IssueRadar</h1>
+            <p class="brand-sub">Open-source issue discovery &amp; triage</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span id="health-pill" class="health-pill">Checking API…</span>
+          <a href="/docs" class="nav-link" target="_blank" rel="noreferrer">/docs</a>
+          <span class="version">v1.0.0</span>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="Workspace tabs">
+        <div class="tabs-inner">
+          <div class="tab-group">
+            <button type="button" class="tab active" data-tab="discover">
+              Discover <span id="discover-count" class="count-badge">0</span>
+            </button>
+            <button type="button" class="tab" data-tab="tracked">
+              Tracked <span id="tracked-count" class="count-badge">0</span>
+            </button>
+          </div>
+          <div class="cache-bar">
+            <span id="cache-badge" class="cache-pill hidden"></span>
+            <code id="query-preview" class="query-preview"></code>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- DISCOVER TAB -->
+      <section id="tab-discover" class="tab-panel active">
+        <form id="search-form" class="filter-bar">
+          <input id="language" type="text" placeholder="Language (e.g. python)" />
+          <input id="label" type="text" placeholder="Label (e.g. good first issue)" />
+          <input id="query" type="text" placeholder="Keyword (e.g. fastapi)" />
+          <label class="toggle">
+            <input id="refresh" type="checkbox" />
+            <span>Bypass cache</span>
+          </label>
+          <button type="submit" class="btn-primary">Search</button>
+        </form>
+
+        <div id="search-error" class="alert hidden"></div>
+
+        <div class="table-box">
+          <div class="table-header">
+            <span id="discover-summary">Run a search to discover open unassigned issues.</span>
+          </div>
+          <div id="search-results" class="issue-list"></div>
+        </div>
+      </section>
+
+      <!-- TRACKED TAB -->
+      <section id="tab-tracked" class="tab-panel">
+        <div class="filter-bar tracked-bar">
+          <span class="bar-label">Filter by status:</span>
+          <select id="status-filter">
+            <option value="">All statuses</option>
+            <option value="saved">saved</option>
+            <option value="in_progress">in_progress</option>
+            <option value="pr_submitted">pr_submitted</option>
+            <option value="archived">archived</option>
+          </select>
+        </div>
+
+        <div class="table-box">
+          <div class="table-header">
+            <span id="tracked-summary">Your saved issues</span>
+          </div>
+          <div id="tracked-list" class="issue-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
